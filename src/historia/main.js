@@ -70,6 +70,15 @@ if (screenTrack) {
     screenTrack.values[i] = start[axis] + (screenTrack.values[i] - start[axis]) * 0.55;
   }
 }
+// Los productos se acercan sin salir demasiado de la vitrina.
+const productTrack = machine.clips.explode?.tracks.find((track) => track.name === 'grp_productos.position');
+if (productTrack) {
+  const start = Array.from(productTrack.values.slice(0, 3));
+  for (let i = 0; i < productTrack.values.length; i++) {
+    const axis = i % 3;
+    productTrack.values[i] = start[axis] + (productTrack.values[i] - start[axis]) * 0.35;
+  }
+}
 // Se separan las pistas del clip original para controlar cada pieza de forma independiente.
 for (const name of Object.keys(MOTION)) {
   const source = machine.clips.explode;
@@ -116,9 +125,9 @@ const KF = [
   kf(455, -8, 4, 1.3, [cx + 0.3, pPago.y - 0.2, cz + 0.1], 0.1),
   kf(575, 34, 3, 1.05, [cx + 0.3, pPago.y - 0.2, cz + 0.1], 0.12),
   kf(615, 30, 3, 1.1, [cx + 0.3, pPago.y - 0.2, cz + 0.1], 0.12),
-  kf(690, 20, 2, 1.2, [cx, cy - 0.04, cz + 0.1], 0.22),
-  kf(805, -24, 3, 0.72, [cx + 0.05, cy - 0.02, cz + 0.1], 0.22),
-  kf(845, -20, 3, 0.78, [cx + 0.05, cy - 0.04, cz + 0.1], 0.22),
+  kf(690, 5, 3, 1.2, [cx, cy - 0.04, cz], 0.18),
+  kf(805, 0, 3, 1.0, [cx, cy - 0.04, cz + 0.08], 0.18),
+  kf(845, 0, 3, 1.05, [cx, cy - 0.04, cz + 0.08], 0.18),
   kf(905, 0, 3, 1.15, [cx, cy - 0.1, cz], -0.25),
   kf(1010, 10, 5, 1.08, [cx, cy - 0.24, cz + 0.1], -0.2),
   kf(1090, 8, 5, 1.1, [cx, cy - 0.22, cz + 0.1], -0.2),
@@ -141,7 +150,26 @@ const lenis = new Lenis({ lerp: reduce ? 1 : 0.07, wheelMultiplier: 0.9, smoothW
 gsap.ticker.lagSmoothing(0);
 let ps = 0;                         // progreso suavizado (en vh)
 const vh = () => window.innerHeight;
-const wanted = () => (lenis.scroll / vh()) * 100;
+const mobileQuery = matchMedia('(max-width: 760px)');
+const mobileStops = [0, 345, 560, 800, 1030, 1190];
+let mobileStep = 0;
+const nav = $('#mobile-nav'), prev = $('#story-prev'), next = $('#story-next'), count = $('#story-count');
+function syncMobile() {
+  const mobile = mobileQuery.matches;
+  document.body.classList.toggle('mobile-story', mobile && mobileStep < 5);
+  document.body.classList.toggle('mobile-survey', mobile && mobileStep === 5);
+  nav.hidden = !mobile || mobileStep === 5;
+  prev.disabled = mobileStep === 0;
+  count.textContent = `${Math.min(mobileStep + 1, 5)} de 5`;
+  next.setAttribute('aria-label', mobileStep === 4 ? 'Ir a la encuesta' : 'Escena siguiente');
+  if (mobile) { lenis.scrollTo(0, { immediate: true }); window.scrollTo(0, 0); }
+}
+prev.addEventListener('click', () => { mobileStep = Math.max(0, mobileStep - 1); syncMobile(); });
+next.addEventListener('click', () => { mobileStep = Math.min(5, mobileStep + 1); syncMobile(); if (mobileStep === 5) $('#survey-title').focus({ preventScroll: true }); });
+$('#return-story').addEventListener('click', () => { mobileStep = 4; syncMobile(); next.focus(); });
+mobileQuery.addEventListener('change', () => { mobileStep = 0; syncMobile(); });
+syncMobile();
+const wanted = () => mobileQuery.matches ? mobileStops[mobileStep] : (lenis.scroll / vh()) * 100;
 const K = reduce ? 40 : 5;          // equivale a lerp 0.08 por cuadro a 60 Hz, pero con dt
 let active = -1;
 const camera = engine.camera;
