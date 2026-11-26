@@ -56,7 +56,7 @@ engine.setTransparent(true);
 engine.external = true;
 
 let machine = null;
-for (const f of ['zybora_maquina_v18.glb']) {
+for (const f of ['zybora_maquina_v18_corregida.glb']) {
   try { machine = await loadMachine(engine, `${import.meta.env.BASE_URL}models/${f}`, setProg); break; } catch (e) { console.warn('GLB', f, e); }
 }
 if (!machine) throw new Error('sin modelo');
