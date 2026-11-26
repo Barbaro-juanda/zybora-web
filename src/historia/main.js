@@ -21,12 +21,13 @@ const pow2 = gsap.parseEase('power2.inOut');
 
 /* progreso del clip `explode` (0–1) según el scroll; las ventanas de cada grupo vienen en partes_v18.json
    pantalla .00–.22 · pago .28–.50 · vidrio .56–.68 · productos .62–.84 · entrega .86–1.0 */
-const EXPLODE = [
-  [235, 0], [340, 0.25],     // escena 2: sale la pantalla
-  [465, 0.25], [570, 0.53],  // escena 3: sale el pago
-  [695, 0.53], [800, 0.86],  // escena 4: sale el vidrio y se ven los productos
-  [1090, 0.86], [1190, 0],     // vuelve a armarse
-];
+// Cada pieza sale y vuelve a su lugar antes de que comience la siguiente escena.
+const MOTION = {
+  pantalla: [[235, 0], [330, 0.22], [365, 0.22], [425, 0]],
+  pago: [[465, 0.28], [550, 0.50], [590, 0.50], [645, 0.28]],
+  vidrio: [[695, 0.56], [770, 0.68], [840, 0.68], [890, 0.56]],
+  productos: [[695, 0.62], [800, 0.84], [840, 0.84], [890, 0.62]],
+};
 const DISPENSE = [925, 1065]; // escena 5: el producto cae
 
 function sample(keys, p, def = 0) {
@@ -60,6 +61,22 @@ for (const f of ['zybora_maquina_v18_corregida.glb']) {
   try { machine = await loadMachine(engine, `${import.meta.env.BASE_URL}models/${f}`, setProg); break; } catch (e) { console.warn('GLB', f, e); }
 }
 if (!machine) throw new Error('sin modelo');
+// Reduce únicamente el desplazamiento de la pantalla, sin alterar los demás grupos.
+const screenTrack = machine.clips.explode?.tracks.find((track) => track.name === 'grp_pantalla.position');
+if (screenTrack) {
+  const start = Array.from(screenTrack.values.slice(0, 3));
+  for (let i = 0; i < screenTrack.values.length; i++) {
+    const axis = i % 3;
+    screenTrack.values[i] = start[axis] + (screenTrack.values[i] - start[axis]) * 0.55;
+  }
+}
+// Se separan las pistas del clip original para controlar cada pieza de forma independiente.
+for (const name of Object.keys(MOTION)) {
+  const source = machine.clips.explode;
+  const tracks = source.tracks.filter((track) => track.name.startsWith(`grp_${name}.`));
+  if (!tracks.length) throw new Error(`Falta la animación de ${name}`);
+  machine.clips[`pieza_${name}`] = new THREE.AnimationClip(`pieza_${name}`, source.duration, tracks);
+}
 await document.fonts.ready;
 await Promise.race([engine.detectHz(), new Promise((r) => setTimeout(r, 1500))]);
 
@@ -94,8 +111,8 @@ const KF = [
   kf(0, 26, 5, 1.0, C, 0, 0.04),
   kf(150, 38, 7, 0.94, C, 0, 0.04),
   kf(240, -22, 6, 1.05, [cx - 0.1, cy - 0.04, cz], -0.16),
-  kf(345, -70, 9, 1.0, [cx - 0.1, cy - 0.04, cz], -0.2),
-  kf(385, -64, 8, 1.02, [cx - 0.1, cy - 0.04, cz], -0.2),
+  kf(345, -70, 9, 1.08, [cx - 0.1, cy - 0.04, cz], -0.13),
+  kf(385, -64, 8, 1.08, [cx - 0.1, cy - 0.04, cz], -0.13),
   kf(455, -8, 4, 1.3, [cx + 0.3, pPago.y - 0.2, cz + 0.1], 0.1),
   kf(575, 34, 3, 1.05, [cx + 0.3, pPago.y - 0.2, cz + 0.1], 0.12),
   kf(615, 30, 3, 1.1, [cx + 0.3, pPago.y - 0.2, cz + 0.1], 0.12),
@@ -131,7 +148,7 @@ const camera = engine.camera;
 const [bobX] = [0];
 const hint = $('#hint');
 const dbg = $('#dbg');
-let lastE = -1, lastD = -1;
+let lastMotion = '';
 
 function frame(dt, t) {
   const target = Math.min(wanted(), TOTAL);
@@ -145,12 +162,16 @@ function frame(dt, t) {
   document.documentElement.style.setProperty('--px', (50 - camAt(ps).sx * 100 + 20) + '%');
 
   /* la máquina: explode y dispense, siempre suavizados */
-  const e = sample(EXPLODE, ps);
+  const positions = Object.fromEntries(Object.entries(MOTION).map(([name, keys]) => [name, sample(keys, ps)]));
   const dsp = ps > 1090 ? 0 : Math.min(Math.max((ps - DISPENSE[0]) / (DISPENSE[1] - DISPENSE[0]), 0), 1);
-  if (Math.abs(e - lastE) > 1e-4 || Math.abs(dsp - lastD) > 1e-4) {
-    lastE = e; lastD = dsp;
+  const signature = [...Object.values(positions), dsp].map((n) => n.toFixed(4)).join(',');
+  if (signature !== lastMotion) {
+    lastMotion = signature;
     const m = new Map();
-    if (e > 0.001) m.set('explode', e);
+    for (const [name, value] of Object.entries(positions)) {
+      const rest = MOTION[name][0][1];
+      if (value > rest + 0.0001) m.set(`pieza_${name}`, value);
+    }
     if (dsp > 0.001) m.set(`dispense_${PRODUCTO}`, dsp);
     if (m.size) machine.scrubSet(m); else machine.scrubStop();
   }
