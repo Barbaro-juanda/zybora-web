@@ -204,6 +204,14 @@ function frame(dt, t) {
     if (m.size) machine.scrubSet(m); else machine.scrubStop();
   }
 
+  // En la escena de productos se ocultan el vidrio y su marco para despejar la vista.
+  const glass = machine.node('grp_vidrio');
+  const showGlass = ps < 660 || ps >= 890;
+  if (glass && glass.visible !== showGlass) {
+    glass.visible = showGlass;
+    engine.renderer.shadowMap.needsUpdate = true;
+  }
+
   /* cámara */
   const c = camAt(ps);
   const [W, H] = engine.size();
