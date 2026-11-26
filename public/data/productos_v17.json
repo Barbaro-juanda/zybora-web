@@ -1,0 +1,272 @@
+{
+  "unidades": "metros",
+  "origen": "ZYBORA_Machine (frente = -Y en Blender, +Z en glTF)",
+  "productos": [
+    {
+      "espacio": "A1",
+      "producto": "perfume_rect",
+      "unidades": 9,
+      "espiral": "spiral_A1",
+      "animacion": "dispense_A1",
+      "posicion_local_m": [
+        -0.3221,
+        -0.05,
+        1.107
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "A2",
+      "producto": "atomizador",
+      "unidades": 7,
+      "espiral": "spiral_A2",
+      "animacion": "dispense_A2",
+      "posicion_local_m": [
+        -0.2403,
+        -0.05,
+        1.107
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "A3",
+      "producto": "perfume_cuadrado",
+      "unidades": 6,
+      "espiral": "spiral_A3",
+      "animacion": "dispense_A3",
+      "posicion_local_m": [
+        -0.1585,
+        -0.05,
+        1.107
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "A4",
+      "producto": "pluma_viaje",
+      "unidades": 9,
+      "espiral": "spiral_A4",
+      "animacion": "dispense_A4",
+      "posicion_local_m": [
+        -0.0767,
+        -0.05,
+        1.107
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "A5",
+      "producto": "frasco_redondo",
+      "unidades": 5,
+      "espiral": "spiral_A5",
+      "animacion": "dispense_A5",
+      "posicion_local_m": [
+        0.0051,
+        -0.05,
+        1.107
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "A6",
+      "producto": "perfume_plano",
+      "unidades": 9,
+      "espiral": "spiral_A6",
+      "animacion": "dispense_A6",
+      "posicion_local_m": [
+        0.0869,
+        -0.05,
+        1.107
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "B1",
+      "producto": "serum_gotero",
+      "unidades": 6,
+      "espiral": "spiral_B1",
+      "animacion": "dispense_B1",
+      "posicion_local_m": [
+        -0.3221,
+        -0.05,
+        0.857
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "B2",
+      "producto": "neceser_kit",
+      "unidades": 8,
+      "espiral": "spiral_B2",
+      "animacion": "dispense_B2",
+      "posicion_local_m": [
+        -0.2403,
+        -0.05,
+        0.857
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "B3",
+      "producto": "crema_tarro",
+      "unidades": 4,
+      "espiral": "spiral_B3",
+      "animacion": "dispense_B3",
+      "posicion_local_m": [
+        -0.1585,
+        -0.05,
+        0.857
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "B4",
+      "producto": "solar_tubo",
+      "unidades": 9,
+      "espiral": "spiral_B4",
+      "animacion": "dispense_B4",
+      "posicion_local_m": [
+        -0.0767,
+        -0.05,
+        0.857
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "B5",
+      "producto": "hidratante_bomba",
+      "unidades": 5,
+      "espiral": "spiral_B5",
+      "animacion": "dispense_B5",
+      "posicion_local_m": [
+        0.0051,
+        -0.05,
+        0.857
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "B6",
+      "producto": "limpiador_tubo",
+      "unidades": 5,
+      "espiral": "spiral_B6",
+      "animacion": "dispense_B6",
+      "posicion_local_m": [
+        0.0869,
+        -0.05,
+        0.857
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "C1",
+      "producto": "desodorante_aerosol",
+      "unidades": 6,
+      "espiral": "spiral_C1",
+      "animacion": "dispense_C1",
+      "posicion_local_m": [
+        -0.3221,
+        -0.05,
+        0.607
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "C2",
+      "producto": "kit_viajero",
+      "unidades": 9,
+      "espiral": "spiral_C2",
+      "animacion": "dispense_C2",
+      "posicion_local_m": [
+        -0.2403,
+        -0.05,
+        0.607
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "C3",
+      "producto": "balsamo_labial",
+      "unidades": 8,
+      "espiral": "spiral_C3",
+      "animacion": "dispense_C3",
+      "posicion_local_m": [
+        -0.1585,
+        -0.05,
+        0.607
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "C4",
+      "producto": "reservado",
+      "unidades": 8,
+      "espiral": "spiral_C4",
+      "animacion": "dispense_C4",
+      "posicion_local_m": [
+        -0.0767,
+        -0.05,
+        0.607
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "C5",
+      "producto": "brillo_labial",
+      "unidades": 8,
+      "espiral": "spiral_C5",
+      "animacion": "dispense_C5",
+      "posicion_local_m": [
+        0.0051,
+        -0.05,
+        0.607
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "C6",
+      "producto": "cosmetiquera",
+      "unidades": 8,
+      "espiral": "spiral_C6",
+      "animacion": "dispense_C6",
+      "posicion_local_m": [
+        0.0869,
+        -0.05,
+        0.607
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    }
+  ],
+  "grupos": {
+    "grp_letrero": "Letrero superior y pantalla de marca",
+    "grp_neon": "Neon LED que enmarca la vitrina",
+    "grp_vitrina": "Vidrio frontal y empaques de la vitrina",
+    "grp_divisores": "Divisores verticales de cada repisa",
+    "grp_productos_a": "Productos de la fila A (superior) y sus etiquetas",
+    "grp_productos_b": "Productos de la fila B (media) y sus etiquetas",
+    "grp_productos_c": "Productos de la fila C (inferior) y sus etiquetas",
+    "grp_espirales": "Espirales dispensadoras de los 18 espacios",
+    "grp_motores": "Motorreductores de las 18 espirales y sus soportes",
+    "grp_repisas": "Repisas con luz LED",
+    "grp_control": "Tarjeta de control principal (microcontrolador, drivers y conectividad)",
+    "grp_fondo": "Fondo y piso interior de la vitrina",
+    "grp_terminal": "Terminal de pago sin contacto (NFC) y su pantalla",
+    "grp_lector": "Lector de tarjeta y pantalla de estado",
+    "grp_teclado": "Teclado numerico y cerradura",
+    "grp_monedero": "Aceptador de billetes y monedas",
+    "grp_pago_electronica": "Electronica de pago: tarjetas de terminal, lector y teclado, validador y tarjeta principal",
+    "grp_panel_marco": "Marco del panel de pago, placa y columna",
+    "grp_compuerta": "Compuerta de entrega con bisagra y guias",
+    "grp_bandeja": "Bandeja y ducto de entrega",
+    "grp_pantalla_lateral": "Pantalla publicitaria lateral",
+    "grp_lateral_izq": "Lateral izquierdo de la carcasa",
+    "grp_lateral_der": "Lateral derecho de la carcasa",
+    "grp_trasera": "Tapa trasera, ventilas y entrada de energia",
+    "grp_panel_marca": "Panel de marca bajo la vitrina y franjas de color",
+    "grp_zocalo": "Zocalo, base y luz inferior",
+    "grp_patas": "Patas niveladoras",
+    "grp_energia": "Compartimento de energia: fuente, convertidores, interruptor, reles y ventilador",
+    "grp_cableado": "Cableado: arneses de motores, senal, pago y energia",
+    "grp_carcasa": "Tornillos y herrajes de la carcasa"
+  }
+}

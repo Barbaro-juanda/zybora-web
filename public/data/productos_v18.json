@@ -1,0 +1,248 @@
+{
+  "unidades": "metros",
+  "origen": "ZYBORA_Machine (frente = -Y en Blender, +Z en glTF)",
+  "productos": [
+    {
+      "espacio": "A1",
+      "producto": "perfume_rect",
+      "unidades": 9,
+      "espiral": "spiral_A1",
+      "animacion": "dispense_A1",
+      "posicion_local_m": [
+        -0.3221,
+        -0.05,
+        1.107
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "A2",
+      "producto": "atomizador",
+      "unidades": 7,
+      "espiral": "spiral_A2",
+      "animacion": "dispense_A2",
+      "posicion_local_m": [
+        -0.2403,
+        -0.05,
+        1.107
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "A3",
+      "producto": "perfume_cuadrado",
+      "unidades": 6,
+      "espiral": "spiral_A3",
+      "animacion": "dispense_A3",
+      "posicion_local_m": [
+        -0.1585,
+        -0.05,
+        1.107
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "A4",
+      "producto": "pluma_viaje",
+      "unidades": 9,
+      "espiral": "spiral_A4",
+      "animacion": "dispense_A4",
+      "posicion_local_m": [
+        -0.0767,
+        -0.05,
+        1.107
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "A5",
+      "producto": "frasco_redondo",
+      "unidades": 5,
+      "espiral": "spiral_A5",
+      "animacion": "dispense_A5",
+      "posicion_local_m": [
+        0.0051,
+        -0.05,
+        1.107
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "A6",
+      "producto": "perfume_plano",
+      "unidades": 9,
+      "espiral": "spiral_A6",
+      "animacion": "dispense_A6",
+      "posicion_local_m": [
+        0.0869,
+        -0.05,
+        1.107
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "B1",
+      "producto": "serum_gotero",
+      "unidades": 6,
+      "espiral": "spiral_B1",
+      "animacion": "dispense_B1",
+      "posicion_local_m": [
+        -0.3221,
+        -0.05,
+        0.857
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "B2",
+      "producto": "neceser_kit",
+      "unidades": 8,
+      "espiral": "spiral_B2",
+      "animacion": "dispense_B2",
+      "posicion_local_m": [
+        -0.2403,
+        -0.05,
+        0.857
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "B3",
+      "producto": "crema_tarro",
+      "unidades": 4,
+      "espiral": "spiral_B3",
+      "animacion": "dispense_B3",
+      "posicion_local_m": [
+        -0.1585,
+        -0.05,
+        0.857
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "B4",
+      "producto": "solar_tubo",
+      "unidades": 9,
+      "espiral": "spiral_B4",
+      "animacion": "dispense_B4",
+      "posicion_local_m": [
+        -0.0767,
+        -0.05,
+        0.857
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "B5",
+      "producto": "hidratante_bomba",
+      "unidades": 5,
+      "espiral": "spiral_B5",
+      "animacion": "dispense_B5",
+      "posicion_local_m": [
+        0.0051,
+        -0.05,
+        0.857
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "B6",
+      "producto": "limpiador_tubo",
+      "unidades": 5,
+      "espiral": "spiral_B6",
+      "animacion": "dispense_B6",
+      "posicion_local_m": [
+        0.0869,
+        -0.05,
+        0.857
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "C1",
+      "producto": "desodorante_aerosol",
+      "unidades": 6,
+      "espiral": "spiral_C1",
+      "animacion": "dispense_C1",
+      "posicion_local_m": [
+        -0.3221,
+        -0.05,
+        0.607
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "C2",
+      "producto": "kit_viajero",
+      "unidades": 9,
+      "espiral": "spiral_C2",
+      "animacion": "dispense_C2",
+      "posicion_local_m": [
+        -0.2403,
+        -0.05,
+        0.607
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "C3",
+      "producto": "balsamo_labial",
+      "unidades": 8,
+      "espiral": "spiral_C3",
+      "animacion": "dispense_C3",
+      "posicion_local_m": [
+        -0.1585,
+        -0.05,
+        0.607
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "C4",
+      "producto": "reservado",
+      "unidades": 8,
+      "espiral": "spiral_C4",
+      "animacion": "dispense_C4",
+      "posicion_local_m": [
+        -0.0767,
+        -0.05,
+        0.607
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "C5",
+      "producto": "brillo_labial",
+      "unidades": 8,
+      "espiral": "spiral_C5",
+      "animacion": "dispense_C5",
+      "posicion_local_m": [
+        0.0051,
+        -0.05,
+        0.607
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    },
+    {
+      "espacio": "C6",
+      "producto": "cosmetiquera",
+      "unidades": 8,
+      "espiral": "spiral_C6",
+      "animacion": "dispense_C6",
+      "posicion_local_m": [
+        0.0869,
+        -0.05,
+        0.607
+      ],
+      "pose_camara_sugerida": "frente, a 0.9 m, apuntando a la posicion del espacio"
+    }
+  ],
+  "grupos": {
+    "grp_pantalla": "Pantalla publicitaria lateral",
+    "grp_pago": "Metodo de pago: terminal, lector, teclado y monedero",
+    "grp_vidrio": "Vidrio frontal de la vitrina",
+    "grp_productos": "Productos y espirales de la vitrina",
+    "grp_entrega": "Compuerta y bandeja donde cae el producto",
+    "grp_carcasa": "Carcasa completa (se queda quieta)"
+  }
+}

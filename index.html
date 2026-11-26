@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZYBORA · La historia de la máquina</title>
+<meta name="description" content="ZYBORA en cinco escenas: la pantalla, el pago, los productos y el momento en que cae el tuyo.">
+<meta name="theme-color" content="#3A0A12">
+</head>
+<body>
+<div id="fondo" aria-hidden="true"></div>
+<canvas id="gl" aria-label="Máquina ZYBORA en 3D" role="img"></canvas>
+
+<div id="loader" role="status" aria-live="polite">
+  <p class="loader-word">ZYBORA</p>
+  <div class="loader-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="loader-fill"></i></div>
+</div>
+
+<a class="marca" href="#" aria-label="ZYBORA, inicio">ZYBORA</a>
+
+<main id="historia">
+  <section class="esc lado-c" data-i="0">
+    <h1 class="frase" data-f="La belleza, a un toque de distancia."></h1>
+  </section>
+  <section class="esc lado-d" data-i="1">
+    <p class="frase" data-f="Una pantalla que habla por la marca, todo el día."></p>
+  </section>
+  <section class="esc lado-i lado-b" data-i="2">
+    <p class="frase" data-f="Una forma sencilla de elegir cómo pagar."></p>
+  </section>
+  <section class="esc lado-i" data-i="3">
+    <p class="frase" data-f="Adentro, los productos te esperan a la vista."></p><aside class="catalogo" aria-label="Catálogo de ejemplo"><h2>Lo que podría traer</h2><ul><li><b>Perfumería</b><span>Perfumes y fragancias en presentaciones pequeñas.</span></li><li><b>Skincare</b><span>Hidratantes, limpiadores y protectores solares.</span></li><li><b>Cuidado personal e higiene</b><span>Desodorantes, toallitas y artículos de higiene.</span></li><li><b>Maquillaje mini</b><span>Labiales, brillos y máscaras de pestañas.</span></li></ul><small>Productos de ejemplo del prototipo. El catálogo final puede cambiar.</small></aside>
+  </section>
+  <section class="esc lado-d" data-i="4">
+    <p class="frase" data-f="Tocas. Cae. Es tuyo."></p>
+    <p class="cierre">ZYBORA</p>
+  </section>
+</main>
+<p id="hint" class="hint">Desplaza</p>
+<div id="dbg" hidden></div>
+<div id="espacio" aria-hidden="true"></div>
+<section id="encuesta" aria-labelledby="survey-title"><div class="survey-panel"><p class="eyebrow">TU OPINIÓN IMPORTA</p><h2 id="survey-title">Construyamos ZYBORA juntos.</h2><p class="privacy">Tus respuestas son anónimas y se usan solo para mejorar ZYBORA.</p><div id="survey-app"></div></div></section>
+<noscript><p class="noscript">Esta página muestra una máquina 3D y necesita JavaScript.</p></noscript>
+<script type="module" src="/src/historia/main.js"></script>
+</body>
+</html>

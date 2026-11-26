@@ -1,0 +1,14 @@
+{
+  "OCULTAR_LOGOS_EN_ESCENAS": true,
+  "_nota_logos": "Si es true, se difumina la zona de logos de terceros (universidad). Coordenadas como fracción de la imagen.",
+  "imagen": { "ancho": 1672, "alto": 941 },
+  "escenas": {
+    "centro-comercial": { "titulo": "Centro comercial", "imagen": "escenas/escena_centro_comercial.jpg", "x": 0.70, "y": 0.90, "h": 0.46, "az": -14, "el": 3,
+      "texto": "Pasillos con mucho flujo de gente y comercio alrededor: la compra de cuidado personal surge sin planearla." },
+    "gimnasio": { "titulo": "Gimnasio", "imagen": "escenas/escena_gimnasio.jpg", "x": 0.80, "y": 0.90, "h": 0.50, "az": -20, "el": 3,
+      "texto": "Antes o después de entrenar, el producto que falta (desodorante, kit de viaje) se necesita ya." },
+    "universidad": { "titulo": "Universidad", "imagen": "escenas/escena_universidad.jpg", "x": 0.34, "y": 0.82, "h": 0.50, "az": 12, "el": 3,
+      "texto": "Miles de personas al día y poco comercio de cuidado personal dentro del campus.",
+      "zona_logos": { "x0": 0.17, "y0": 0.48, "x1": 0.42, "y1": 0.64 } }
+  }
+}
